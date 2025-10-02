@@ -110,6 +110,7 @@
             this.TbxName.Name = "TbxName";
             this.TbxName.Size = new System.Drawing.Size(100, 22);
             this.TbxName.TabIndex = 5;
+            this.TbxName.TextChanged += new System.EventHandler(this.TbxName_TextChanged);
             // 
             // TbxApe
             // 

@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;//libreria de apertura y escritura
+using System.Text.RegularExpressions;//libreria para validacion de formatos de texto
 
 namespace _3OLIDTS_FerminPalacios_04c
 {
@@ -16,6 +17,83 @@ namespace _3OLIDTS_FerminPalacios_04c
         public Form1()
         {
             InitializeComponent();
+            //cramos los controladors de eventos
+            TbxName.TextChanged += validarnombre;
+            TbxApe.TextChanged += validarapellido;
+            TbxEst.TextChanged += validarestatura;
+            TbxEdad.TextChanged += validaredad;
+            TbxTel.Leave += validartelefono;
+        }
+        private bool EsEnteroValido(string valor)
+        {
+            int resultado;
+            return int.TryParse(valor, out resultado);
+
+
+        }
+        private bool EsDecimalValido(string valor)
+        {
+            decimal resultado;
+            return decimal.TryParse(valor, out resultado);
+        }
+
+        private bool EsDecimalValido10Digitos(string valor)
+        {
+            long resultado;
+            return long.TryParse(valor, out resultado) && valor.Length == 10;
+
+
+        }
+        private bool EsTextoValido(string valor)
+        {
+            return Regex.IsMatch(valor, @"^[A-Za-z\s]+$");
+
+
+        }
+        private void validarnombre(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsTextoValido(textBox.Text))
+            {
+                MessageBox.Show("Ingrese valores validos para Nombre.","error",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+        private void validarapellido(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsTextoValido(textBox.Text))
+            {
+                MessageBox.Show("Ingrese valores validos para Apellido.", "error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+        private void validarestatura(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsDecimalValido(textBox.Text))
+            {
+                MessageBox.Show("Ingrese valores validos para Estatura.", "error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+        private void validaredad(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsEnteroValido(textBox.Text))
+            {
+                MessageBox.Show("Ingrese valores validos para Edad.", "error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+        private void validartelefono(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsDecimalValido10Digitos(textBox.Text))
+            {
+                MessageBox.Show("Ingrese valores validos para Telefono.", "error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -90,5 +168,11 @@ namespace _3OLIDTS_FerminPalacios_04c
 
 
         }
+
+        private void TbxName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
     }
 }
