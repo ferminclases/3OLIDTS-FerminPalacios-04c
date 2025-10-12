@@ -54,9 +54,9 @@
             this.Lbn.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Lbn.Location = new System.Drawing.Point(83, 72);
             this.Lbn.Name = "Lbn";
-            this.Lbn.Size = new System.Drawing.Size(62, 16);
+            this.Lbn.Size = new System.Drawing.Size(66, 16);
             this.Lbn.TabIndex = 0;
-            this.Lbn.Text = "Nombre";
+            this.Lbn.Text = "Nombre:";
             // 
             // Lba
             // 
@@ -65,9 +65,9 @@
             this.Lba.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Lba.Location = new System.Drawing.Point(83, 122);
             this.Lba.Name = "Lba";
-            this.Lba.Size = new System.Drawing.Size(73, 16);
+            this.Lba.Size = new System.Drawing.Size(77, 16);
             this.Lba.TabIndex = 1;
-            this.Lba.Text = "Apellidos";
+            this.Lba.Text = "Apellidos:";
             this.Lba.Click += new System.EventHandler(this.label2_Click);
             // 
             // Lbte
@@ -75,11 +75,11 @@
             this.Lbte.AutoSize = true;
             this.Lbte.BackColor = System.Drawing.Color.Transparent;
             this.Lbte.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Lbte.Location = new System.Drawing.Point(86, 196);
+            this.Lbte.Location = new System.Drawing.Point(83, 196);
             this.Lbte.Name = "Lbte";
-            this.Lbte.Size = new System.Drawing.Size(69, 16);
+            this.Lbte.Size = new System.Drawing.Size(73, 16);
             this.Lbte.TabIndex = 2;
-            this.Lbte.Text = "Telefono";
+            this.Lbte.Text = "Telefono:";
             this.Lbte.Click += new System.EventHandler(this.label3_Click);
             // 
             // Lbes
@@ -89,9 +89,9 @@
             this.Lbes.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Lbes.Location = new System.Drawing.Point(83, 251);
             this.Lbes.Name = "Lbes";
-            this.Lbes.Size = new System.Drawing.Size(64, 16);
+            this.Lbes.Size = new System.Drawing.Size(68, 16);
             this.Lbes.TabIndex = 3;
-            this.Lbes.Text = "Estatura";
+            this.Lbes.Text = "Estatura:";
             // 
             // Lbedad
             // 
@@ -100,9 +100,9 @@
             this.Lbedad.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Lbedad.Location = new System.Drawing.Point(83, 305);
             this.Lbedad.Name = "Lbedad";
-            this.Lbedad.Size = new System.Drawing.Size(44, 16);
+            this.Lbedad.Size = new System.Drawing.Size(48, 16);
             this.Lbedad.TabIndex = 4;
-            this.Lbedad.Text = "Edad";
+            this.Lbedad.Text = "Edad:";
             // 
             // TbxName
             // 
@@ -156,9 +156,10 @@
             // RbtnF
             // 
             this.RbtnF.AutoSize = true;
+            this.RbtnF.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.RbtnF.Location = new System.Drawing.Point(181, 48);
             this.RbtnF.Name = "RbtnF";
-            this.RbtnF.Size = new System.Drawing.Size(88, 20);
+            this.RbtnF.Size = new System.Drawing.Size(96, 20);
             this.RbtnF.TabIndex = 1;
             this.RbtnF.TabStop = true;
             this.RbtnF.Text = "Femenino";
@@ -167,9 +168,10 @@
             // RbtnM
             // 
             this.RbtnM.AutoSize = true;
+            this.RbtnM.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.RbtnM.Location = new System.Drawing.Point(45, 48);
             this.RbtnM.Name = "RbtnM";
-            this.RbtnM.Size = new System.Drawing.Size(89, 20);
+            this.RbtnM.Size = new System.Drawing.Size(98, 20);
             this.RbtnM.TabIndex = 0;
             this.RbtnM.TabStop = true;
             this.RbtnM.Text = "Masculino";

@@ -17,7 +17,7 @@ namespace _3OLIDTS_FerminPalacios_04c
     public partial class Form1 : Form
     {
                                   //servido y port             //nombre de base de daton     //usuario y contraseña
-        string conexionMySQL = "Server = localhost; Port =3306; Database= programacionavanzada;Uid=root;Pwd=;";
+        string conexionMySQL = "Server = localhost; Port =3306; Database= registros;Uid=root;Pwd=;";
         public Form1()
         {
             InitializeComponent();
@@ -166,7 +166,7 @@ namespace _3OLIDTS_FerminPalacios_04c
         {
             string Apellido = TbxApe.Text;
             string Nombre = TbxName.Text;
-            string tel= TbxTel.Text;
+            string tel = TbxTel.Text;
             string edad = TbxEdad.Text;
             string Estatura = TbxEst.Text;
             string Genero = "";
@@ -179,30 +179,39 @@ namespace _3OLIDTS_FerminPalacios_04c
                 Genero = "Masculino";
             }
             string datos = $"Nombre : {Nombre}\n\r Apellidos : {Apellido}\n\rTelefono : {tel}\n\rEdad: {edad}\n\rGenero{Genero}\n\rEstatura{Estatura}\r\n";
-            MessageBox.Show(datos,"valores ingresados",MessageBoxButtons.OK, MessageBoxIcon.Information);
-
             string ruta = "C:\\Guardados\\3OLIDTS2025.txt";
             bool archivoexiste = File.Exists(ruta);
 
-            using (StreamWriter writer = new StreamWriter(ruta, true))
+            if (archivoexiste == false)
             {
-                if(archivoexiste)
-                {
-                    writer.WriteLine();
-                    InsertarRegistro(Nombre,Apellido, int.Parse(edad), decimal.Parse(Estatura),tel, Genero);
-                    MessageBox.Show("Datos ingresados exitosamente");
+                //si el archivo existe agregar un separador antes del nuevo registro.
+                File.WriteAllText(ruta, datos);
 
-                }
-                else
-                {
-                    writer.WriteLine(datos);
-                    InsertarRegistro(Nombre, Apellido, int.Parse(edad), decimal.Parse(Estatura), tel, Genero);
-                    MessageBox.Show("Datos ingresados exitosamente");
-                }
-                   
+
             }
+            else
+            {
 
+                using (StreamWriter writer = new StreamWriter(ruta, true))
+                {
+                    if (archivoexiste)
+                    {
+                        writer.WriteLine();
+                        InsertarRegistro(Nombre, Apellido, int.Parse(edad), decimal.Parse(Estatura), tel, Genero);
+                        MessageBox.Show("Datos ingresados exitosamente");
 
+                    }
+                    else
+                    {
+                        writer.WriteLine(datos);
+                        InsertarRegistro(Nombre, Apellido, int.Parse(edad), decimal.Parse(Estatura), tel, Genero);
+                        MessageBox.Show("Datos ingresados exitosamente");
+                    }
+
+                }
+
+            }
+            MessageBox.Show(datos, "valores ingresados", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }
 
