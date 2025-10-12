@@ -9,11 +9,15 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;//libreria de apertura y escritura
 using System.Text.RegularExpressions;//libreria para validacion de formatos de texto
+using MySql.Data.MySqlClient;//libreria de conexion a mysql - base de datos.
+
 
 namespace _3OLIDTS_FerminPalacios_04c
 {
     public partial class Form1 : Form
     {
+                                  //servido y port             //nombre de base de daton     //usuario y contraseña
+        string conexionMySQL = "Server = localhost; Port =3306; Database= programacionavanzada;Uid=root;Pwd=;";
         public Form1()
         {
             InitializeComponent();
@@ -23,6 +27,31 @@ namespace _3OLIDTS_FerminPalacios_04c
             TbxEst.TextChanged += validarestatura;
             TbxEdad.TextChanged += validaredad;
             TbxTel.Leave += validartelefono;
+        }
+        
+        private void InsertarRegistro (string Nombre, string Apellido, int edad, decimal estatura, string tel, string Genero)
+        {
+            using (MySqlConnection conection = new MySqlConnection(conexionMySQL))
+            {
+                conection.Open();
+                string insertQuery = "INSERT INTO registros(Nombre, Apellidos, Edad, EStatura, Telefono, Genero)" + " VALUES (@Nombre, @Apellido, @Edad, @Estatura, @Telefono, @Genero)";
+
+                using (MySqlCommand command = new MySqlCommand(insertQuery, conection))
+                {
+                    command.Parameters.AddWithValue("@Nombre", Nombre);
+                    command.Parameters.AddWithValue("@Apellido", Apellido);
+                    command.Parameters.AddWithValue("@Edad", edad);
+                    command.Parameters.AddWithValue("@Estatura", estatura);
+                    command.Parameters.AddWithValue("@Telefono", tel);
+                    command.Parameters.AddWithValue("@Genero", Genero);
+
+                    command.ExecuteNonQuery();
+
+                }
+                conection.Close();
+            }
+
+            
         }
         private bool EsEnteroValido(string valor)
         {
@@ -160,9 +189,17 @@ namespace _3OLIDTS_FerminPalacios_04c
                 if(archivoexiste)
                 {
                     writer.WriteLine();
+                    InsertarRegistro(Nombre,Apellido, int.Parse(edad), decimal.Parse(Estatura),tel, Genero);
+                    MessageBox.Show("Datos ingresados exitosamente");
 
                 }
-                writer.WriteLine(datos);
+                else
+                {
+                    writer.WriteLine(datos);
+                    InsertarRegistro(Nombre, Apellido, int.Parse(edad), decimal.Parse(Estatura), tel, Genero);
+                    MessageBox.Show("Datos ingresados exitosamente");
+                }
+                   
             }
 
 
