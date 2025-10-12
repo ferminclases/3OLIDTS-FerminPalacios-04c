@@ -34,7 +34,7 @@ namespace _3OLIDTS_FerminPalacios_04c
             using (MySqlConnection conection = new MySqlConnection(conexionMySQL))
             {
                 conection.Open();
-                string insertQuery = "INSERT INTO registros(Nombre, Apellidos, Edad, EStatura, Telefono, Genero)" + " VALUES (@Nombre, @Apellido, @Edad, @Estatura, @Telefono, @Genero)";
+                string insertQuery = "INSERT INTO usuario (Nombre, Apellido, Edad, Estatura, Telefono, Genero)" + " VALUES (@Nombre, @Apellido, @Edad, @Estatura, @Telefono, @Genero)";
 
                 using (MySqlCommand command = new MySqlCommand(insertQuery, conection))
                 {
@@ -149,6 +149,16 @@ namespace _3OLIDTS_FerminPalacios_04c
         {
 
         }
+        private void limpiar ()
+        {
+            TbxName.Clear();
+            TbxApe.Clear();
+            TbxTel.Clear();
+            TbxEst.Clear();
+            TbxEdad.Clear();
+            RbtnM.Checked = false;
+            RbtnF.Checked = false;
+        }
 
         private void BtnLim_Click(object sender, EventArgs e)
         {
@@ -186,7 +196,8 @@ namespace _3OLIDTS_FerminPalacios_04c
             {
                 //si el archivo existe agregar un separador antes del nuevo registro.
                 File.WriteAllText(ruta, datos);
-
+                InsertarRegistro(Nombre, Apellido, int.Parse(edad), decimal.Parse(Estatura), tel, Genero);
+                MessageBox.Show("Datos ingresados exitosamente");
 
             }
             else
@@ -212,6 +223,8 @@ namespace _3OLIDTS_FerminPalacios_04c
 
             }
             MessageBox.Show(datos, "valores ingresados", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            limpiar();
 
         }
 
